@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Сравнение чисел в двух версиях PowerPoint · Slides Agent</title>
+  <link rel="stylesheet" href="offline.css">
+  <link rel="stylesheet" href="compare.css">
+  <script src="chart-reader.js" defer></script>
+  <script src="compare.js" defer></script>
+</head>
+<body>
+<header><strong>Slides Agent</strong><span>Учебные примеры · Локальная проверка</span></header>
+<main>
+<section id="chart-compare" class="cd" aria-labelledby="cd-title">
+  <div class="cd-intro">
+    <div class="cd-start">
+      <p class="cd-label"><span></span> PowerPoint · Проверка двух версий</p>
+      <h1 id="cd-title">Что изменилось<br>в <span>диаграммах?</span></h1>
+      <p class="cd-summary">Сравните числа в двух презентациях. Проверьте, какие значения изменились, даже если слайды поменялись местами.</p>
+      <div class="cd-actions">
+        <a href="#cd-files" class="cd-primary">Сравнить два PPTX <span aria-hidden="true">↓</span></a>
+        <button type="button" data-event="choose" id="cd-sample" hidden>Разобрать пример</button>
+        <a id="cd-offline-link" href="#cd-help">Скачать учебную пару</a>
+      </div>
+    </div>
+    <figure class="cd-illustration">
+      <figcaption><b>Книжный клуб</b><span>Две версии отчёта</span></figcaption>
+      <svg viewBox="0 0 456 249" role="img" aria-label="Прочитано книг. В июне 8 и в июле 12 в обоих файлах. В августе 14 в исходном и 16 в новом.">
+        <g stroke="#d8dff1" stroke-dasharray="4 5"><path d="M0 50 H456 M0 102 H456 M0 154 H456"/></g>
+        <rect x="314" y="4" width="136" height="202" rx="16" fill="#e1e7ff"/>
+        <g fill="#abb9eb"><path d="M29 206 v-78 q0 -6 6 -6 h28 q6 0 6 6 v78z"/><path d="M181 206 v-120 q0 -6 6 -6 h28 q6 0 6 6 v120z"/><path d="M334 206 v-141 q0 -6 6 -6 h28 q6 0 6 6 v141z"/></g>
+        <g fill="#344ff1"><path d="M77 206 v-78 q0 -6 6 -6 h28 q6 0 6 6 v78z"/><path d="M229 206 v-120 q0 -6 6 -6 h28 q6 0 6 6 v120z"/><path d="M382 206 v-162 q0 -6 6 -6 h28 q6 0 6 6 v162z"/></g>
+        <path d="M0 206 H456" fill="none" stroke="#c1cbe8"/>
+        <g text-anchor="middle" fill="#303b5c" font-size="20" font-weight="610"><text x="49" y="110">8</text><text x="97" y="110">8</text><text x="201" y="68">12</text><text x="249" y="68">12</text><text x="354" y="47">14</text><text fill="#243fdb" x="402" y="27">16</text></g>
+        <g text-anchor="middle" font-size="17" fill="#404c6e"><text x="73" y="235">Июнь</text><text x="225" y="235">Июль</text><text x="378" y="235">Август</text></g>
+      </svg>
+      <div class="cd-legend"><span>Было</span><span>Стало</span><b>Август &nbsp; 14 → 16</b></div>
+    </figure>
+  </div>
+  <section id="cd-files" aria-labelledby="cd-pick">
+    <div class="cd-heading"><h2 id="cd-pick">Выберите две версии</h2><button id="cd-reset" type="button" hidden>Очистить</button></div>
+    <p class="cd-muted">Файлы обрабатываются в этой вкладке и остаются на устройстве. До 24 МиБ каждый.</p>
+    <div class="cd-files">
+      <label class="cd-slot" id="cd-old">
+        <input id="cd-before" aria-label="Исходная презентация" type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+        <span class="cd-id">01</span><span class="cd-filetext"><b>Исходная презентация</b><span class="cd-filename">Выберите или перетащите PPTX</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a3 3 0 003 3h10a3 3 0 003-3v-4"/></svg>
+      </label>
+      <label class="cd-slot" id="cd-new">
+        <input id="cd-after" aria-label="Новая презентация" type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+        <span class="cd-id">02</span><span class="cd-filetext"><b>Новая презентация</b><span class="cd-filename">Выберите или перетащите PPTX</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a3 3 0 003 3h10a3 3 0 003-3v-4"/></svg>
+      </label>
+    </div>
+    <div class="cd-actions"><button id="cd-run" type="button" data-event="choose" class="cd-primary" disabled>Сравнить числа</button><button type="button" id="cd-swap" disabled>Поменять местами</button></div>
+    <p id="cd-status" role="status" aria-live="polite"></p>
+    <noscript>Для локальной проверки нужен JavaScript. Для командной строки подойдёт программа из комплекта.</noscript>
+  </section>
+  <section id="cd-output" aria-labelledby="cd-heading" tabindex="-1" hidden>
+    <p class="cd-label">Результат сравнения</p>
+    <div class="cd-heading">
+      <h2 id="cd-heading"></h2>
+      <button type="button" id="cd-csv">Скачать CSV ↓</button>
+    </div>
+    <p id="cd-count" class="cd-muted"></p>
+    <div id="cd-notice"></div>
+    <label id="cd-filter" hidden><input type="checkbox" id="cd-differences"> Только отличия</label>
+    <div id="cd-list"></div>
+    <p class="cd-muted">Пустая точка обозначена прочерком. Чтобы сверить исходные ячейки, откройте «Конструктор диаграмм» → «Изменить данные» в PowerPoint.</p>
+  </section>
+  <section class="cd-explain" aria-labelledby="cd-help">
+    <h2 id="cd-help">Как читать результат</h2>
+    <div>
+      <p>В августе клуб прочитал 16 книг. В старой версии отчёта на третьем слайде указали 14. После правки диаграмму перенесли на второй слайд. Теперь проверьте, остались ли в соседней диаграмме доли 60% и 40%.</p>
+      <p class="cd-links"><a data-event="pptx" href="samples/club-start.pptx" download>До правки · PPTX ↓</a> <a data-event="pptx" href="samples/club-result.pptx" download>После · PPTX ↓</a></p>
+      <details><summary>Какие значения сравниваются?</summary><p>Проверка читает числа, сохранённые в самих диаграммах, и сопоставляет тип, категории и ряды. По этим данным нельзя установить, верно ли число в первоисточнике. Браузер не проверяет формулы и встроенные книги Excel.</p></details>
+      <details><summary>Что проверить вручную?</summary><p>Картинки, обычные таблицы, текстовые подписи и внешний вид слайдов не участвуют в проверке. Сверьте их отдельно. Если структура ряда изменилась, есть дубликаты или формат не поддерживается, сравнение может быть неполным.</p></details>
+    </div>
+  </section>
+</section>
+</main>
+<footer>Эта локальная страница работает без подключения к сети. Для сверки с ячейками встроенных таблиц запустите chartdiff.py по инструкции в README.md.</footer>
+</body>
+</html>

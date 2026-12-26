@@ -1,0 +1,6 @@
+body{margin:auto;width:min(1184px,91%);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#141c30}
+header,footer{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#505b75}
+header{border-bottom:1px solid #dbe2f1}
+header strong{font-size:23px;color:#141c30;letter-spacing:-.045em}
+footer{border-top:1px solid #dbe2f1;padding-bottom:56px}
+@media(max-width:530px){header{font-size:14px;gap:4px;display:grid}}
